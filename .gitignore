@@ -1,0 +1,6 @@
+target/
+.claude/settings.local.json
+.env
+*.class
+*.jar
+*.war

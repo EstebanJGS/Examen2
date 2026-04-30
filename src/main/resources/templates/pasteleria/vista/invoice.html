@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="'Factura - ' + ${numeroFactura}">Factura</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" th:href="@{/plugins/fontawesome-free/css/all.min.css}">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Source Sans Pro', sans-serif; background: #f5f5f5; color: #333; }
+    .invoice-wrapper { max-width: 800px; margin: 30px auto; background: #fff; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); overflow: hidden; }
+    .invoice-header { background: linear-gradient(135deg, #3d2b1f 0%, #6b4423 100%); color: #fff; padding: 40px 50px; }
+    .invoice-header h1 { font-size: 2.2rem; font-weight: 700; color: #d4a017; letter-spacing: 2px; }
+    .invoice-header .subtitle { font-size: 0.9rem; color: rgba(255,255,255,0.7); margin-top: 4px; }
+    .invoice-meta { display: flex; justify-content: space-between; align-items: flex-start; }
+    .invoice-meta .right { text-align: right; }
+    .invoice-meta .num { font-size: 1.1rem; font-weight: 600; color: #d4a017; }
+    .invoice-meta .date { font-size: 0.85rem; color: rgba(255,255,255,0.8); margin-top: 4px; }
+    .invoice-body { padding: 40px 50px; }
+    .client-section { background: #fdf8f0; border-radius: 8px; padding: 20px 24px; margin-bottom: 30px; border-left: 4px solid #d4a017; }
+    .client-section h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: .1em; color: #718096; margin-bottom: 6px; }
+    .client-section p { font-size: 1.1rem; font-weight: 600; color: #2d3748; }
+    table.invoice-table { width: 100%; border-collapse: collapse; }
+    table.invoice-table thead th { background: #3d2b1f; color: #d4a017; font-size: 0.78rem; text-transform: uppercase; letter-spacing: .06em; padding: 12px 16px; text-align: left; }
+    table.invoice-table thead th:last-child { text-align: right; }
+    table.invoice-table tbody td { padding: 12px 16px; border-bottom: 1px solid #f0f0f0; font-size: 0.92rem; vertical-align: middle; }
+    table.invoice-table tbody td:last-child { text-align: right; font-weight: 600; color: #276749; }
+    table.invoice-table tbody tr:last-child td { border-bottom: none; }
+    table.invoice-table tbody tr:hover { background: #fdf8f0; }
+    .invoice-totals { margin-top: 20px; display: flex; justify-content: flex-end; }
+    .totals-box { min-width: 260px; }
+    .totals-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 0.92rem; border-bottom: 1px solid #f0f0f0; }
+    .totals-row.grand-total { border-top: 2px solid #d4a017; border-bottom: none; padding-top: 12px; font-size: 1.1rem; font-weight: 700; color: #2d3748; }
+    .totals-row.grand-total .amount { color: #d4a017; font-size: 1.2rem; }
+    .invoice-footer { background: #fdf8f0; padding: 24px 50px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+    .invoice-footer .thanks { font-size: 1.05rem; font-weight: 600; color: #3d2b1f; }
+    .invoice-footer .legal { font-size: 0.78rem; color: #a0aec0; }
+    .btn-print { background: #d4a017; color: #fff; border: none; border-radius: 6px; padding: 10px 24px; font-size: 0.9rem; cursor: pointer; }
+    .btn-print:hover { background: #b8860b; }
+    .btn-back { background: #3d2b1f; color: #fff; border: none; border-radius: 6px; padding: 10px 20px; font-size: 0.9rem; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-back:hover { background: #5a3f2f; color: #fff; }
+    .actions-bar { padding: 20px 50px; text-align: center; border-top: 1px solid #e2e8f0; }
+    @media print {
+      .actions-bar { display: none; }
+      body { background: #fff; }
+      .invoice-wrapper { box-shadow: none; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="invoice-wrapper">
+
+  <!-- Header -->
+  <div class="invoice-header">
+    <div class="invoice-meta">
+      <div class="left">
+        <h1><i class="fas fa-birthday-cake mr-2"></i>Pastelería</h1>
+        <p class="subtitle">Sistema de Gestión · Guerrero Saucedo Esteban Josué</p>
+      </div>
+      <div class="right">
+        <div class="num" th:text="${numeroFactura}">FAC-0001</div>
+        <div class="date" th:text="${'Fecha: ' + #temporals.format(venta.fecha, 'dd/MM/yyyy HH:mm')}">Fecha</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="invoice-body">
+
+    <!-- Client -->
+    <div class="client-section">
+      <h4>Facturar a</h4>
+      <p th:text="${venta.nombreCliente}">Cliente</p>
+    </div>
+
+    <!-- Items table -->
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Producto / Servicio</th>
+          <th style="text-align:center;">Cantidad</th>
+          <th style="text-align:right;">Precio Unit.</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="item, iter : ${items}">
+          <td style="color:#a0aec0;" th:text="${iter.count}">1</td>
+          <td style="font-weight:500; color:#2d3748;" th:text="${item.nombre}">Producto</td>
+          <td style="text-align:center;" th:text="${item.cantidad}">1</td>
+          <td style="text-align:right; color:#718096;" th:text="${'$' + item.precioUnitario}">$0.00</td>
+          <td th:text="${'$' + item.subtotal}">$0.00</td>
+        </tr>
+        <tr th:if="${items == null or items.isEmpty()}">
+          <td colspan="5" style="text-align:center; padding:20px; color:#a0aec0;">
+            Sin productos en esta venta.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div class="invoice-totals">
+      <div class="totals-box">
+        <div class="totals-row">
+          <span>Subtotal</span>
+          <span th:text="${'$' + venta.total}">$0.00</span>
+        </div>
+        <div class="totals-row">
+          <span>IVA (16%)</span>
+          <span th:text="${'$' + #numbers.formatDecimal(venta.total * 0.16, 1, 2)}">$0.00</span>
+        </div>
+        <div class="totals-row grand-total">
+          <span>TOTAL</span>
+          <span class="amount" th:text="${'$' + #numbers.formatDecimal(venta.total * 1.16, 1, 2)}">$0.00</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="invoice-footer">
+    <span class="thanks">¡Gracias por su preferencia!</span>
+    <span class="legal">Documento generado electrónicamente</span>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions-bar">
+    <a th:href="@{/facturas}" class="btn-back mr-3">
+      <i class="fas fa-arrow-left mr-1"></i> Volver
+    </a>
+    <button class="btn-print" onclick="window.print()">
+      <i class="fas fa-print mr-1"></i> Imprimir / Guardar PDF
+    </button>
+  </div>
+
+</div>
+
+<script th:src="@{/plugins/jquery/jquery.min.js}"></script>
+</body>
+</html>

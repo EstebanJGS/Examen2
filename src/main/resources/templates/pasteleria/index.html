@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pastelería | Inicio</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" th:href="@{/plugins/fontawesome-free/css/all.min.css}">
+  <link rel="stylesheet" th:href="@{/dist/css/adminlte.min.css}">
+  <style>
+    body, .content-wrapper { background: #fdf8f0 !important; }
+    .main-footer { background: #fff !important; color: #718096; border-top: 1px solid #e2e8f0; }
+    .card { border: none !important; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+    .card-header { background: #fff !important; border-bottom: 1px solid #e2e8f0 !important; border-radius: 10px 10px 0 0 !important; padding: 16px 24px !important; }
+    .card-title { color: #2d3748; font-weight: 600; font-size: 1rem; margin: 0; }
+    .content-header h1 { color: #2d3748; font-size: 1.4rem; }
+    .stat-card { border-radius: 10px; padding: 18px 22px; display: flex; align-items: center; gap: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); height: 100%; }
+    .stat-icon { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .stat-number { font-size: 1.9rem; font-weight: 700; line-height: 1; margin-bottom: 2px; }
+    .stat-label { font-size: 0.8rem; opacity: 0.7; margin: 0; }
+    .stat-link { margin-top: 5px; font-size: 0.78rem; text-decoration: none; opacity: 0.6; display: inline-block; }
+    .stat-link:hover { opacity: 1; }
+    .c-gold   { background: #fef9ec; color: #744210; } .c-gold   .stat-icon { background: #fefcbf; color: #d4a017; } .c-gold   .stat-link { color: #975a16; }
+    .c-brown  { background: #fdf2e9; color: #6b3a1f; } .c-brown  .stat-icon { background: #f5cba7; color: #a04000; } .c-brown  .stat-link { color: #a04000; }
+    .c-rose   { background: #fff0f5; color: #742a2a; } .c-rose   .stat-icon { background: #fce4ec; color: #c2185b; } .c-rose   .stat-link { color: #c2185b; }
+    .c-green  { background: #f0faf4; color: #276749; } .c-green  .stat-icon { background: #c6f6d5; color: #276749; } .c-green  .stat-link { color: #276749; }
+    .cat-pill { display: inline-block; background: #fef9ec; color: #975a16; border-radius: 20px; padding: 2px 12px; font-size: 0.8rem; font-weight: 600; margin: 2px; }
+    .breadcrumb { background: transparent; padding: 0; }
+    .breadcrumb-item a { color: #d4a017; }
+  </style>
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a></li>
+      <li class="nav-item d-none d-sm-inline-block"><a th:href="@{/pasteleria/index}" class="nav-link">Inicio</a></li>
+    </ul>
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item">
+        <span class="nav-link" style="color:#555;">
+          <i class="fas fa-user-circle mr-1" style="color:#d4a017;"></i>
+          <span th:text="${session.usuarioLogueado?.nombreCompleto ?: 'Usuario'}">Usuario</span>
+        </span>
+      </li>
+    </ul>
+  </nav>
+
+  <aside class="main-sidebar sidebar-dark-primary elevation-4" style="background:#3d2b1f !important;">
+    <a th:href="@{/pasteleria/index}" class="brand-link" style="background:#3d2b1f; border-bottom:1px solid #5a3f2f;">
+      <img th:src="@{/dist/img/AdminLTELogo.png}" alt="Logo" class="brand-image img-circle elevation-3" style="opacity:.8">
+      <span class="brand-text font-weight-light" style="color:#d4a017;">Pastelería</span>
+    </a>
+    <div class="sidebar">
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="image"><img th:src="@{/dist/img/user2-160x160.jpg}" class="img-circle elevation-2" alt="User Image"></div>
+        <div class="info"><a href="#" class="d-block" th:text="${session.usuarioLogueado?.nombreCompleto ?: 'Usuario'}">Usuario</a></div>
+      </div>
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <li class="nav-item">
+            <a th:href="@{/pasteleria/index}" class="nav-link active">
+              <i class="nav-icon fas fa-home"></i><p>Inicio</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a th:href="@{/productos}" class="nav-link">
+              <i class="nav-icon fas fa-birthday-cake"></i><p>Productos</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a th:href="@{/ventas}" class="nav-link">
+              <i class="nav-icon fas fa-shopping-cart"></i><p>Ventas</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a th:href="@{/facturas}" class="nav-link">
+              <i class="nav-icon fas fa-file-invoice-dollar"></i><p>Facturación</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a th:href="@{/pasteleria/estadistica}" class="nav-link">
+              <i class="nav-icon fas fa-chart-pie"></i><p>Estadísticas</p>
+            </a>
+          </li>
+          <li class="nav-header"></li>
+          <li class="nav-item">
+            <a th:href="@{/logout}" class="nav-link">
+              <i class="nav-icon far fa-circle text-danger"></i><p>Salir</p>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="content-wrapper">
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6"><h1 class="m-0">Dashboard</h1></div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right"><li class="breadcrumb-item active">Inicio</li></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="content">
+      <div class="container-fluid">
+
+        <div class="row mb-3">
+          <div class="col-lg-4 col-sm-6 mb-3">
+            <div class="stat-card c-gold">
+              <div class="stat-icon"><i class="fas fa-birthday-cake"></i></div>
+              <div>
+                <div class="stat-number" th:text="${totalProductos}">0</div>
+                <p class="stat-label">Productos Registrados</p>
+                <a th:href="@{/productos}" class="stat-link">Ver productos <i class="fas fa-arrow-right fa-xs"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-sm-6 mb-3">
+            <div class="stat-card c-brown">
+              <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+              <div>
+                <div class="stat-number" th:text="${totalVentas}">0</div>
+                <p class="stat-label">Ventas Realizadas</p>
+                <a th:href="@{/ventas}" class="stat-link">Ver ventas <i class="fas fa-arrow-right fa-xs"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-sm-6 mb-3">
+            <div class="stat-card c-green">
+              <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+              <div>
+                <div class="stat-number" th:text="${'$' + totalIngresos}">$0</div>
+                <p class="stat-label">Ingresos Totales</p>
+                <a th:href="@{/facturas}" class="stat-link">Ver facturas <i class="fas fa-arrow-right fa-xs"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" th:if="${categorias != null and !categorias.isEmpty()}">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-birthday-cake mr-2" style="color:#d4a017;"></i>Productos por Categoría</h3>
+            <div class="card-tools">
+              <a th:href="@{/pasteleria/estadistica}" class="btn btn-sm" style="background:#fef9ec;color:#975a16;border:none;border-radius:6px;">
+                <i class="fas fa-chart-pie"></i> Ver estadísticas completas
+              </a>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <th:block th:each="entry : ${categorias}">
+                <div class="col-md-3 col-sm-6 mb-3">
+                  <div style="background:#fdf8f0; border-radius:8px; padding:14px 18px;">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <span style="font-weight:600; color:#2d3748; font-size:0.9rem;" th:text="${entry.key}">Categoría</span>
+                      <span style="font-weight:700; color:#d4a017; font-size:1.1rem;" th:text="${entry.value}">0</span>
+                    </div>
+                    <div style="height:6px; border-radius:3px; background:#fefcbf; margin-top:4px;"
+                         th:style="'width:' + (${totalProductos} > 0 ? (${entry.value} * 100 / ${totalProductos}) : 0) + '%'">
+                    </div>
+                  </div>
+                </div>
+              </th:block>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <footer class="main-footer">
+    <strong>Copyright &copy; 2026 <a href="#" style="color:#d4a017;">Pastelería</a>.</strong> Todos los derechos reservados.
+    <div class="float-right d-none d-sm-inline-block"><b>Versión</b> 1.0.0</div>
+  </footer>
+  <aside class="control-sidebar control-sidebar-dark"></aside>
+</div>
+<script th:src="@{/plugins/jquery/jquery.min.js}"></script>
+<script th:src="@{/plugins/bootstrap/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/dist/js/adminlte.js}"></script>
+</body>
+</html>

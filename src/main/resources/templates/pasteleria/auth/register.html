@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pastelería | Registro</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" th:href="@{/plugins/fontawesome-free/css/all.min.css}">
+  <link rel="stylesheet" th:href="@{/plugins/icheck-bootstrap/icheck-bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/dist/css/adminlte.min.css}">
+  <style>
+    .register-logo a { color: #d4a017; font-size: 2rem; }
+  </style>
+</head>
+<body class="hold-transition register-page">
+<div class="register-box">
+  <div class="register-logo">
+    <a><i class="fas fa-birthday-cake mr-2"></i><b>Pastelería</b></a>
+  </div>
+  <div class="card">
+    <div class="card-body register-card-body">
+      <p class="login-box-msg">Crea una cuenta nueva</p>
+
+      <div th:if="${param.error}" class="alert alert-danger text-center">
+        El correo ya está registrado o ocurrió un error.
+      </div>
+
+      <form th:action="@{/register}" th:object="${usuario}" method="post">
+        <div class="input-group mb-3">
+          <input type="text" th:field="*{nombreCompleto}" class="form-control" placeholder="Nombre completo" required>
+          <div class="input-group-append">
+            <div class="input-group-text"><span class="fas fa-user"></span></div>
+          </div>
+          <small class="text-danger w-100" th:if="${#fields.hasErrors('nombreCompleto')}" th:errors="*{nombreCompleto}"></small>
+        </div>
+        <div class="input-group mb-3">
+          <input type="email" th:field="*{email}" class="form-control" placeholder="Correo electrónico" required>
+          <div class="input-group-append">
+            <div class="input-group-text"><span class="fas fa-envelope"></span></div>
+          </div>
+          <small class="text-danger w-100" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+        </div>
+        <div class="input-group mb-3">
+          <input type="password" th:field="*{password}" class="form-control" placeholder="Contraseña" required>
+          <div class="input-group-append">
+            <div class="input-group-text"><span class="fas fa-lock"></span></div>
+          </div>
+          <small class="text-danger w-100" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
+        </div>
+        <div class="row">
+          <div class="col-8">
+            <div class="icheck-primary">
+              <input type="checkbox" id="agreeTerms" required>
+              <label for="agreeTerms">Acepto los <a href="#">términos</a></label>
+            </div>
+          </div>
+          <div class="col-4">
+            <button type="submit" class="btn btn-block" style="background:#d4a017; border:none; color:#fff;">
+              Registrarse
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <a th:href="@{/login}" class="text-center d-block mt-3">Ya tengo una cuenta</a>
+    </div>
+  </div>
+</div>
+
+<script th:src="@{/plugins/jquery/jquery.min.js}"></script>
+<script th:src="@{/plugins/bootstrap/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/dist/js/adminlte.min.js}"></script>
+</body>
+</html>
